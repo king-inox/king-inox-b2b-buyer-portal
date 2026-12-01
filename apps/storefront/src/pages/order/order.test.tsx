@@ -198,7 +198,7 @@ describe('Orders list (UI)', () => {
       }),
       buildOrderStatusWith({ systemLabel: 'Shipped', customLabel: 'Shipped' }),
       buildOrderStatusWith({ systemLabel: 'Completed', customLabel: 'Completed' }),
-      buildOrderStatusWith({ systemLabel: 'Awaiting Payment', customLabel: 'Awaiting payment' }),
+      buildOrderStatusWith({ systemLabel: 'Awaiting Payment', customLabel: 'In Progress' }),
       buildOrderStatusWith({ systemLabel: 'Cancelled', customLabel: 'Order cancelled' }),
       buildOrderStatusWith({ systemLabel: 'Pending', customLabel: 'On hold pending review' }),
     ];
@@ -292,7 +292,7 @@ describe('Orders list (UI)', () => {
           'Awaiting fulfillment',
           'Shipped',
           'Completed',
-          'Awaiting payment',
+          'In Progress',
           'Order cancelled',
           'On hold pending review',
         ],
