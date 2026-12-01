@@ -304,12 +304,12 @@ describe('Orders list (UI)', () => {
     });
   });
 
-  it('translates order status badges into the active language', async () => {
-    const order = buildCompanyOrderNodeWith({ node: { status: 'Shipped' } });
-    const orderStatus = buildOrderStatusWith({
-      systemLabel: 'Shipped',
-      customLabel: 'Shipped',
-    });
+  it.each([
+    { language: 'en', status: 'Awaiting Payment', label: 'In Progress' },
+    { language: 'it', status: 'Shipped', label: 'Spedito' },
+  ])('displays $status as $label in $language', async ({ language, status, label }) => {
+    const order = buildCompanyOrderNodeWith({ node: { status } });
+    const orderStatus = buildOrderStatusWith({ systemLabel: status, customLabel: status });
 
     server.use(
       graphql.query('GetOrderStatuses', () =>
@@ -326,11 +326,11 @@ describe('Orders list (UI)', () => {
 
     renderWithProviders(<Order isCompanyOrder />, {
       preloadedState: basePreloaded,
-      initialGlobalContext: { bcLanguage: 'it' },
+      initialGlobalContext: { bcLanguage: language },
     });
 
-    expect(await screen.findByText('Spedito')).toBeVisible();
-    expect(screen.queryByText('Shipped')).not.toBeInTheDocument();
+    expect(await screen.findByText(label)).toBeVisible();
+    expect(screen.queryByText(status)).not.toBeInTheDocument();
   });
 
   it('shows Company but not Placed by on the non-company orders list for an approved B2B buyer', async () => {

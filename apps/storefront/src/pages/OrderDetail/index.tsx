@@ -24,7 +24,10 @@ import { AddressConfigItem, CustomerRole, OrderProductItem, OrderStatusItem } fr
 import b2bLogger from '@/utils/b3Logger';
 
 import OrderStatus from '../order/components/OrderStatus';
-import { orderStatusTranslationVariables } from '../order/shared/getOrderStatus';
+import {
+  orderStatusTranslationVariables,
+  resolveOrderStatusLabel,
+} from '../order/shared/getOrderStatus';
 
 import { OrderAction } from './components/OrderAction';
 import { OrderBilling } from './components/OrderBilling';
@@ -280,15 +283,12 @@ function OrderDetail() {
     const currentOrderStatus = orderStatus.find(
       (item: OrderStatusItem) => item.systemLabel === status,
     );
-    let activeStatusLabel = currentOrderStatus?.customLabel || customStatus;
-    if (currentOrderStatus) {
-      const optionLabel = orderStatusTranslationVariables[currentOrderStatus.systemLabel];
-      activeStatusLabel =
-        optionLabel && b3Lang(optionLabel) !== currentOrderStatus.systemLabel
-          ? b3Lang(optionLabel)
-          : activeStatusLabel;
-    }
-    return activeStatusLabel;
+    const key = orderStatusTranslationVariables[status];
+    return resolveOrderStatusLabel(
+      status,
+      currentOrderStatus?.customLabel || customStatus,
+      key ? b3Lang(key) : '',
+    );
   };
 
   return (

@@ -2,7 +2,7 @@ import { OrderPlacedBy } from '@/shared/service/bc/graphql/orders';
 import { CustomerRole } from '@/types';
 import { OrderStatusType } from '@/types/gql/graphql';
 
-import { orderStatusTranslationVariables } from './shared/getOrderStatus';
+import { orderStatusTranslationVariables, resolveOrderStatusLabel } from './shared/getOrderStatus';
 
 export interface CreatedByUsersData {
   createdByUser?: { results: OrderPlacedBy[] };
@@ -171,7 +171,7 @@ export const translateFilterMoreData = (
         const translated = b3Lang(orderStatusTranslationVariables[option.systemLabel]);
         return {
           ...option,
-          customLabel: translated === option.systemLabel ? option.customLabel : translated,
+          customLabel: resolveOrderStatusLabel(option.systemLabel, option.customLabel, translated),
         };
       },
     );

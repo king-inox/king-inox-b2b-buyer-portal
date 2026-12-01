@@ -25,7 +25,7 @@ import { displayFormat } from '@/utils/b3DateFormat';
 import { type CursorLocationState } from '../OrderDetail/components/CursorDetailPagination';
 
 import OrderStatus from './components/OrderStatus';
-import { orderStatusTranslationVariables } from './shared/getOrderStatus';
+import { orderStatusTranslationVariables, resolveOrderStatusLabel } from './shared/getOrderStatus';
 import { B3Table, PossibleNodeWrapper, TableColumnItem } from './table/B3Table';
 import {
   adaptCompanyUnifiedToLegacyFilterParams,
@@ -436,10 +436,11 @@ function Order({ isCompanyOrder = false }: OrderProps) {
       (data?.edges ?? []).map((edge) => {
         const translationKey = orderStatusTranslationVariables[edge.status];
         const translatedStatus = translationKey ? b3Lang(translationKey) : '';
-        const statusText =
-          translatedStatus && translatedStatus !== edge.status
-            ? translatedStatus
-            : getOrderStatusText(edge.status, getOrderStatuses) || edge.statusText;
+        const statusText = resolveOrderStatusLabel(
+          edge.status,
+          getOrderStatusText(edge.status, getOrderStatuses) || edge.statusText,
+          translatedStatus,
+        );
 
         return { ...edge, statusText };
       }),

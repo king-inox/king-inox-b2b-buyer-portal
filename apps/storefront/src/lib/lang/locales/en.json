@@ -206,7 +206,7 @@
   "orders.status.refunded": "Refunded",
   "orders.status.cancelled": "Cancelled",
   "orders.status.declined": "Declined",
-  "orders.status.awaitingPayment": "Awaiting Payment",
+  "orders.status.awaitingPayment": "In Progress",
   "orders.status.awaitingPickup": "Awaiting Pickup",
   "orders.status.awaitingShipment": "Awaiting Shipment",
   "orders.status.completed": "Completed",

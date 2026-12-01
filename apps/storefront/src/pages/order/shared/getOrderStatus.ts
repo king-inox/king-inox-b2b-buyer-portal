@@ -1,3 +1,5 @@
+import englishMessages from '@/lib/lang/locales/en.json';
+
 interface OrderStatusConfig {
   [k: string]: string;
 }
@@ -52,7 +54,7 @@ const orderStatusText: OrderStatusConfig = {
   'Awaiting Pickup': 'Awaiting Pickup',
   'Awaiting Shipment': 'Awaiting Shipment',
   'Awaiting Fulfillment': 'Awaiting Fulfillment',
-  'Awaiting Payment': 'Awaiting Payment',
+  'Awaiting Payment': englishMessages['orders.status.awaitingPayment'],
   Pending: 'Pending',
   Incomplete: 'Incomplete',
 };
@@ -74,6 +76,18 @@ export const orderStatusTranslationVariables: OrderStatusConfig = {
   Disputed: 'orders.status.disputed',
   'Partially Refunded': 'orders.status.partiallyRefunded',
 };
+
+export function resolveOrderStatusLabel(
+  code: string,
+  customLabel: string | undefined,
+  translated: string,
+) {
+  if (translated && translated !== code && translated !== orderStatusText[code]) {
+    return translated;
+  }
+
+  return customLabel && customLabel !== code ? customLabel : translated || customLabel;
+}
 
 const getOrderStatus = (code: string | number) => ({
   color: orderStatusColor[code],

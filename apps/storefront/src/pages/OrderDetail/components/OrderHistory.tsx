@@ -9,7 +9,10 @@ import { displayExtendedFormat } from '@/utils/b3DateFormat';
 
 import { OrderHistoryItem, OrderStatusItem } from '../../../types';
 import OrderStatus from '../../order/components/OrderStatus';
-import { orderStatusTranslationVariables } from '../../order/shared/getOrderStatus';
+import {
+  orderStatusTranslationVariables,
+  resolveOrderStatusLabel,
+} from '../../order/shared/getOrderStatus';
 import { OrderDetailsContext } from '../context/OrderDetailsContext';
 
 const HistoryListContainer = styled('div')(() => ({
@@ -30,18 +33,12 @@ export function OrderHistory() {
       (item: OrderStatusItem) => item.systemLabel === status,
     );
 
-    let activeStatusLabel = currentOrderStatus?.customLabel || customStatus;
-
-    if (currentOrderStatus) {
-      const optionLabel = orderStatusTranslationVariables[currentOrderStatus.systemLabel];
-
-      activeStatusLabel =
-        optionLabel && b3Lang(optionLabel) !== currentOrderStatus.systemLabel
-          ? b3Lang(optionLabel)
-          : activeStatusLabel;
-    }
-
-    return activeStatusLabel;
+    const key = orderStatusTranslationVariables[status];
+    return resolveOrderStatusLabel(
+      status,
+      currentOrderStatus?.customLabel || customStatus,
+      key ? b3Lang(key) : '',
+    );
   };
 
   const columnItems: TableColumnItem<OrderHistoryItem>[] = [
